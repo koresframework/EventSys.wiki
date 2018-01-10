@@ -23,7 +23,7 @@ interface MyFactory {
 }
 ```
 
-Now to have an instance of this factory you need to call `EventGenerator.createFactory` of `EventManager.eventGenerator`, example:
+Now to get an instance of this factory you need to call `EventGenerator.createFactory` of `EventManager.eventGenerator`, example:
 
 ```kotlin
 val factory = eventManager.eventGenerator.createFactory<MyFactory>()
@@ -39,7 +39,7 @@ val buyEvent = factory.createBuyEvent(...);
 
 ### Hand-written
 
-Generate implementation and create instance of an event is not hard, but requires a trick (in instance creation). The *Factory generator* uses concrete generated classes and invokes the constructor of them directly, without reflection, without method handle (unless annotated with `@LazyGeneration`). To do that without *Factory*, we need to use reflection to determine order of arguments and invoke constructor. Happily, EventSys have an utility function to do the hard-work for you:
+Generate implementation and create instance of an event is not hard, but requires a trick (in instance creation). The *Factory generator* uses concrete generated classes and invokes the constructor of them directly, without reflection, without method handle (unless annotated with `@LazyGeneration`). To do that without *Factory*, we need to use reflection to determine order of arguments and invoke constructor. Happily, EventSys has an utility function to do the hard-work for you:
 
 ```kotlin
 val manager = ...

@@ -15,6 +15,8 @@ Description of `EventManager.dispatch` parameters:
 
 # Listener
 
+Listeners should be registered through `EventManager.registerListener` or `EventManager.registerListeners`, also event can be listened through `Observable`, see [RxEventSys](https://github.com/ProjectSandstone/RxEventSys/).
+
 Description of `EventManager.registerListener*` parameters:
 
 - Owner
@@ -25,8 +27,6 @@ Description of `EventManager.registerListener*` parameters:
   - Listener to receive events (Priority, channel and ignoreCancelled are provided by the implementation of this interface).
 - Listener (*registerListeners*)
   - Instance of class with listener functions (see below).
-
-Listeners should be registered through `EventManager.registerListener` or `EventManager.registerListeners`, also event can be listened through `Observable`, see [RxEventSys](https://github.com/ProjectSandstone/RxEventSys/).
 
 ## Function listener
 

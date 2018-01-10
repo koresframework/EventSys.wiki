@@ -15,7 +15,7 @@ Description of `EventManager.dispatch` parameters:
 
 # Listener
 
-Listeners should be registered through `EventManager.registerListener` or `EventManager.registerListeners`, also event can be listened through `Observable`, see [RxEventSys](https://github.com/ProjectSandstone/RxEventSys/).
+Listeners should be registered through `EventManager.registerListener` or `EventManager.registerListeners`, also `Observable` can observe event dispatch, see [RxEventSys](https://github.com/ProjectSandstone/RxEventSys/).
 
 Description of `EventManager.registerListener*` parameters:
 

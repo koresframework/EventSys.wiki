@@ -22,7 +22,7 @@ Description of `EventManager.registerListener*` parameters:
 - EventType
   - Type of event to listen.
 - EventListener
-  - Listener to receive events (Priority, channel and ignoreCancelled are provided by the implementation).
+  - Listener to receive events (Priority, channel and ignoreCancelled are provided by the implementation of this interface).
 - Listener (*registerListeners*)
   - Instance of class with listener functions (see below).
 

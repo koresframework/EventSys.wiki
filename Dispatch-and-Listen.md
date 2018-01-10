@@ -76,7 +76,7 @@ class MyListener {
 }
 ```
 
-If you want to access the event instance (in cases where you is filtering multiple events), you need to set `@Filter.useEventArg` to `true`:
+If you want to access the event instance (in cases where you're filtering multiple events), you need to set `@Filter.useEventArg` to `true`:
 
 ```kotlin
 class MyListener {

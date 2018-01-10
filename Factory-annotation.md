@@ -8,7 +8,7 @@ interface MyFactory {
 }
 ```
 
-This makes the process of creating new instances of events more easy and simple, you only need to use `Generator` to create instance of the factory, and then use it.
+This makes the process of creating new instances of events more easy and simple, you only need to use `EventGenerator.createFactory` to create instance of the factory, and then use it.
 
 But if you have too much events, writting this stub interface can be tedious and even slow down the development, so `@Factory` was introduced.
 

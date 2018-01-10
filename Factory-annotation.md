@@ -26,10 +26,24 @@ interface BuyEvent : Event {
 
 This will generate a factory stub interface when you compile. The implementation still need to be generated at runtime with `EventGenerator.createFactory`, but now you don't need to write an interface method for every event.
 
-## Factories
+## @Factories
 
 Container annotation to be used to specify multiple factories with *@Factory*, this is commonly used to generate variants with extensions.
 
 # Final note
 
 These examples uses Kotlin language, to this work you need to configure [Kotlin KAPT](https://kotlinlang.org/docs/reference/kapt.html) with *EventSys* as a *kapt* annotation processor.
+
+Also, to be able to use generated classes, you should add the generated class directory to project source set:
+
+```
+sourceSets {
+    main {
+        java {
+            srcDirs "build/generated/source/kapt/main"
+        }
+    }
+}
+```
+
+In this example, we used Kapt to generate sources, so we added kapt generated directory, but for Java you need to add another directory (corresponding directory where java compiler stores the source).

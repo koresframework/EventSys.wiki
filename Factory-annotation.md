@@ -1,6 +1,6 @@
 Factory annotation is used to generate a stub factory interface at compile-time (with annotation processor) to be implemented at runtime with a factory code that create events instances.
 
-Since EventSys recommends usage of interfaces to create events rather than concrete classes, the creation of an instance of an event specified by an interface requires some code to be written. To avoid this, we introduced *Factory interfaces* feature:
+Since EventSys recommends usage of interfaces to specify events rather than concrete classes, the creation of an instance of an event specified by an interface requires some code to be written. To avoid this, we introduced *Factory interfaces* feature:
 
 ```
 interface MyFactory {

@@ -2,7 +2,7 @@ Factory annotation is used to generate a stub factory interface at compile-time 
 
 Since EventSys recommends usage of interfaces to specify events rather than concrete classes, the creation of an instance of an event specified by an interface requires some code to be written. To avoid this, we introduced *Factory interfaces* feature:
 
-```
+```kotlin
 interface MyFactory {
    fun createBuyEvent(@Name("product") product: Product, @Name("amount") amount: Int): BuyEvent
 }
@@ -16,7 +16,7 @@ Every event annotation that you wish to have a factory method in a factory inter
 
 Example:
 
-```
+```kotlin
 @Factory("com.github.projectsandstone.eventsyswiki.MyFactory")
 interface BuyEvent : Event {
     val product: Product
@@ -24,7 +24,7 @@ interface BuyEvent : Event {
 }
 ```
 
-This will generate an factory stub interface, your implementation still need to be generated at runtime with `EventGenerator.createFactory`.
+This will generate a factory stub interface when you compile. The implementation still need to be generated at runtime with `EventGenerator.createFactory`, but now you don't need to write an interface method for every event.
 
 ## Factories
 

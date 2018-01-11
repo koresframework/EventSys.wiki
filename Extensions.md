@@ -4,7 +4,7 @@ Extensions of events can add new properties, functions, and implement functions 
 
 # Extension Interface
 
-If you only want to create a variant with more properties, you can simply define an interface (without extending `Event`):
+If you only wish to create a variant with more properties, you can simply define an interface (without extending `Event`):
 
 ```kotlin
 interface BusinessEvent {
@@ -24,6 +24,7 @@ interface MyFactory {
 ```
 
 Or create event with `EventGenerator.createEventClass` and specify `extensions`:
+
 ```kotlin
 manager.eventGenerator.createEventClass<BuyEvent>(extensions = listOf(ExtensionSpecification(
         residence = Unit, // Normally @Extension annotated element, but does not applies to this case
@@ -34,10 +35,10 @@ manager.eventGenerator.createEventClass<BuyEvent>(extensions = listOf(ExtensionS
 
 # Extension class
 
-To provide implementation to functions that does not have a default implementation, or to override other functions or to override properties, you need an extension class. An extension class a single paramter constructor that receives an event, this event can be a sub-type of event to apply extension, or the event type:
+To provide implementation to functions that does not have a default implementation, or to override other functions or to override properties, you need an extension class. An extension class must have a single paramter constructor that receives an event, this event can be a sub-type of event to apply extension or the event type:
 
 ```kotlin
-class AmountTenExtension(val event: Event) { // In this case, we use a sub-type
+class AmountTenExtension(val event: Event) { // In this case, we will use a sub-type
     val amount: Int = 10
 }
 ```
@@ -58,7 +59,7 @@ interface MyFactory {
 
 Note that there is no `amount` property in factory function, this is because we overwritten the property in `AmountTenExtension`, if you add an `amount` parameter to factory function it will count as additional property and cause a function duplication, which EventSys will detect and fail to create event class with an exception.
 
-Also extension classes can override functions and properties of `@Extension.implement` interface.
+Also extension classes can override functions and properties of `@Extension.implement` specified interface.
 
 # Default extensions for events
 
@@ -71,7 +72,7 @@ interface TransactionEvent : Event {
 }
 ```
 
-EventSys will normally generate a class for this event but will also warn (in red) about the abstract method:
+EventSys will normally generate a class for this event but will warn (in red) about the abstract method:
 
 ```
 Following methods was not implemented for event TransactionEvent:
@@ -81,7 +82,7 @@ Following methods was not implemented for event TransactionEvent:
 Provide an extension which implement them.
 ```
 
-If you try to invoke this method, an `java.lang.AbstractMethodError` will be throw by the JVM.
+If you try to invoke this method, a `java.lang.AbstractMethodError` will be throw by the JVM.
 
 To provide an extension we use `EventGenerator.registerExtension` before event class generation (and before factory generation).
 
@@ -118,7 +119,7 @@ interface TransactionEvent : Event {
 }
 ```
 
-Also you can use default implementations too, why not?
+Also you can use default implementations too, like a normal people:
 
 ```kotlin
 interface TransactionEvent : Event {

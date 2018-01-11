@@ -1,6 +1,6 @@
 Extensions of events can add new properties, functions, and implement functions of the base event.
 
-**Early Note:** You can specify both `extensionClass` and `implement` in same `@Extension` annotation, but we will not show this in first examples.
+**Early Note:** You can specify both `extensionClass` and `implement` in same `@Extension` annotation, but we will not show this in these examples.
 
 # Extension Interface
 
@@ -57,6 +57,8 @@ interface MyFactory {
 ```
 
 Note that there is no `amount` property in factory function, this is because we overwritten the property in `AmountTenExtension`, if you add an `amount` parameter to factory function it will count as additional property and cause a function duplication, which EventSys will detect and fail to create event class with an exception.
+
+Also extension classes can override functions and properties of `@Extension.implement` interface.
 
 # Default extensions for events
 
@@ -119,7 +121,6 @@ interface TransactionEvent : Event {
 Also you can use default implementations too, why not?
 
 ```kotlin
-@Extension(extensionClass = ApplyExt::class)
 interface TransactionEvent : Event {
     var amount: Double
 

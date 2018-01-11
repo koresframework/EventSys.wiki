@@ -1,6 +1,7 @@
-# `EventGeneratorOptions`
+# EventGeneratorOptions
+
 ## ENABLE_SUPPRESSION
-Enable suppression of all warnings logged by the EventSys class checker (such as Abstract method warnings)
+Enable suppression of all warnings logged by the EventSys class checker (such as Abstract method warnings).
 
 ## LAZY_EVENT_GENERATION_MODE
 Mode of generation of [@LazyGeneration](https://github.com/ProjectSandstone/EventSys/wiki/LazyGeneration), either *Reflectively* or through *MethodHandle*.

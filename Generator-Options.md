@@ -9,5 +9,5 @@ Mode of generation of [@LazyGeneration](https://github.com/ProjectSandstone/Even
 ## ENABLE_BRIDGE
 Enables generation of bridge methods for generic methods to avoid abstract method errors (Controled by EventSys and not by CodeAPI-BytecodeWriter).
 
-## USE_METHOD_HANDLE_LISTENER (~lagacy~)
+## USE_METHOD_HANDLE_LISTENER (*not recommended*)
 Uses MethodHandle in function listeners instead of direct invocation.

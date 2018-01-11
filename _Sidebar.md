@@ -1,4 +1,4 @@
-- [Events](https://github.com/ProjectSandstone/EventSys/Events)
+- [Events](https://github.com/ProjectSandstone/EventSys/wiki/Events)
 - [Dispatch and Listen](https://github.com/ProjectSandstone/EventSys/wiki/Dispatch-and-Listen)
 - [Event Properties](https://github.com/ProjectSandstone/EventSys/wiki/Properties)
 - [Event Extensions](https://github.com/ProjectSandstone/EventSys/wiki/Extensions)

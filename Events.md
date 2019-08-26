@@ -11,7 +11,7 @@ This is very recommended to use interfaces to create events instead of concrete 
 
 # Implementation generation
 
-EventSys generates event implementations dynamically at runtime (compile-time generation is planned), to do that there are some alternatives, like using [Factory interface](#Factory interface) or [Handwritten code](#Hand-written).
+EventSys generates event implementations dynamically at runtime (compile-time generation is planned), to do that there are some alternatives, like using [Factory interface](#Factory-interface) or [Handwritten code](#Hand-written).
 
 ## Dynamic generation
 

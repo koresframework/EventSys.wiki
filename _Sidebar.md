@@ -1,7 +1,7 @@
 - [Getting Starded](https://github.com/koresframework/EventSys/wiki/Home)
 - [Events](https://github.com/koresframework/EventSys/wiki/Events)
   - [Properties](https://github.com/koresframework/EventSys/wiki/Properties)
-  - [Event Extensions](https://github.com/koresframework/EventSys/wiki/Extensions)
+  - [Extensions](https://github.com/koresframework/EventSys/wiki/Extensions)
 - [Dispatch and Listen](https://github.com/koresframework/EventSys/wiki/Dispatch-and-Listen)
 - [Factory annotation](https://github.com/koresframework/EventSys/wiki/Factory-annotation)
 - [Lazy Generation annotation](https://github.com/koresframework/EventSys/wiki/LazyGeneration)

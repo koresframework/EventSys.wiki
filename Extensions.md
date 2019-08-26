@@ -12,7 +12,7 @@ interface BusinessEvent : Event {
 }
 ```
 
-To define the `Extension` you can use `@Extension` annotation in a new function of *Factory interface*, example:
+To define the `Extension` you can use `@Extension` annotation in a new function of *Factory interface*:
 
 ```kotlin
 interface MyFactory {
@@ -35,7 +35,7 @@ manager.eventGenerator.createEventClass<BuyEvent>(extensions = listOf(ExtensionS
 
 # Extension class
 
-To provide implementation to functions that does not have a default implementation, or to override other functions or to override properties, you need an extension class. An extension class must have a single paramter constructor that receives an event, this event can be a sub-type of event to apply extension or the event type:
+To provide implementation to functions that does not have a default implementation, or to override other functions or to override properties, you need an extension class. An extension class must have a single parameter constructor that receives an event, this event can be a sub-type of event to apply extension or the exact event type:
 
 ```kotlin
 class AmountTenExtension(val event: Event) { // In this case, we will use a sub-type
@@ -57,7 +57,7 @@ interface MyFactory {
 }
 ```
 
-Note that there is no `amount` property in factory function, this is because we overwritten the property in `AmountTenExtension`, if you add an `amount` parameter to factory function it will count as additional property and cause a function duplication, which EventSys will detect and fail to create event class with an exception.
+Note that there is no `amount` property in factory function, this is because we overwritten the property in `AmountTenExtension`, if you add `amount` parameter to factory function it will count as additional property and cause a function duplication, which *EventSys* will detect and fail to create event class.
 
 Also extension classes can override functions and properties of `@Extension.implement` specified interface.
 

@@ -15,13 +15,13 @@ println(amount.getAsInt()) // Prints 9
 
 ## Generation
 
-For every property, event generator creates a backing field, a getter, and if property is mutable, a setter. All properties instance are registered in a `Map<String, Property<?>>` that is later wraped into a unmodifiable map, this unmodifiable map is the map returned by `getProperties`.
+For every property, event generator creates a backing field, a getter, and if property is mutable, a setter. All properties instance are registered in a `Map<String, Property<?>>` that is later wrapped into an unmodifiable map that is expoded by `getProperties`.
 
-The same applies to additional properties.
+The same applies to *additional properties*.
 
-## Concrete events
+## Concrete event implementations
 
-Concrete event implementations must correctly implement `getProperties` (this means, the implementation must return an unmodifiable view of all properties of event).
+Concrete event implementations must correctly implement `getProperties` (this means that the implementation must return an unmodifiable view of all properties of event).
 
 ## Properties classes
 
@@ -47,4 +47,4 @@ With variants specialized for:
 
 ## Destruction
 
-Properties are the core of event destruction, also they allow variants of events to be created without creating a new interface for every variant, example: `UserBuyEvent`, `BusinessBuyEvent`, `UserCancelPurchaseEvent`, `BusinessCancelPurchaseEvent`. See [Extensions](https://github.com/ProjectSandstone/EventSys/wiki/Extensions) for more information.
+Properties are the core of [event destruction](https://github.com/koresframework/EventSys/wiki/Event-Destruction), also they allow variants of events to be created without creating a new interface for every variant, example: `UserBuyEvent`, `BusinessBuyEvent`, `UserCancelPurchaseEvent`, `BusinessCancelPurchaseEvent`. See [Extensions](https://github.com/koresframework/EventSys/wiki/Extensions) for more information.

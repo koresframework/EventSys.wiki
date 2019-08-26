@@ -4,10 +4,10 @@ Extensions of events can add new properties, functions, and implement functions 
 
 # Extension Interface
 
-If you only wish to create a variant with more properties, you can simply define an interface (without extending `Event`):
+If you only wish to create a variant with more properties, you can simply define an interface:
 
 ```kotlin
-interface BusinessEvent {
+interface BusinessEvent : Event {
   val business: Business
 }
 ```

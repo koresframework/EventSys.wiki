@@ -9,8 +9,8 @@ Description of `EventManager.dispatch` parameters:
 - EventType
   - Generic information of event, should be specified only if the event to dispatch does not correctly implement `eventType` or uses an erased type.
 - Channel
-  - Channel of listeners to dispatch to (`-1` means all).
-- Async variantes
+  - Channel of listeners to dispatch to (`@all` means all).
+- Async variants
   - Dispatches the event asynchronously without blocking current thread.
 
 # Listener

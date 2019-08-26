@@ -7,7 +7,7 @@ interface BuyEvent : Event {
 }
 ```
 
-This is very recommended to use interfaces to create events instead of concrete classes because of EventSys feature like [Properties](https://github.com/koresframework/EventSys/wiki/Properties) and [Extensions](https://github.com/koresframework/EventSys/wiki/Extensions).
+This is very recommended to use interfaces to create events instead of concrete classes because of EventSys features like [Properties](https://github.com/koresframework/EventSys/wiki/Properties) and [Extensions](https://github.com/koresframework/EventSys/wiki/Extensions).
 
 # Implementation generation
 

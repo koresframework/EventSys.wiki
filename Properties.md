@@ -1,4 +1,4 @@
-Properties stores states of events and provides a way to access and define (if is mutable) the value without the need of knowing the type of event.
+Properties stores states of events and provides a way to access and define (if property is mutable) the value without the need of knowing the type of **event**.
 
 Example:
 

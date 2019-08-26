@@ -6,4 +6,4 @@ You could find **EventSys** artifacts on [jitpack.io](https://jitpack.io/#koresf
 
 ## Topics
 
-See all topics on the side menu.
+See all topics on the sidebar menu.

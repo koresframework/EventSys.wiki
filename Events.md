@@ -1,4 +1,4 @@
-Event types should extend/implement `Event` interface. Events in EventSys are commonly specified through interfaces, example:
+Event types should extend/implement `Event` interface:
 
 ```kotlin
 interface BuyEvent : Event {
@@ -7,15 +7,17 @@ interface BuyEvent : Event {
 }
 ```
 
-# Implementation
+This is very recommended to use interfaces to create events instead of concrete classes because of EventSys feature like [Properties](https://github.com/koresframework/EventSys/wiki/Properties) and [Extensions](https://github.com/koresframework/EventSys/wiki/Extensions).
 
-Implementation of events is commonly separated from its declaration and are dynamically generated, also concrete implementations of event can be provided to EventSys. 
+# Implementation generation
+
+EventSys generates event implementations dynamically at runtime (compile-time generation is planned), to do that there are some alternatives, like using [Factory interface](#Factory interface) or [Handwritten code](#Hand-written).
 
 ## Dynamic generation
 
 ### Factory interface
 
-Using factory interface is the most easy and viable way of creating events instance:
+The factory interface is the easiest way to create event instances, example:
 
 ```kotlin
 interface MyFactory {
@@ -23,13 +25,13 @@ interface MyFactory {
 }
 ```
 
-Now to get an instance of this factory you need to call `EventGenerator.createFactory` of `EventManager.eventGenerator`, example:
+Now you need to create the instance of factory, to do that, call `EventGenerator.createFactory` of `EventManager.eventGenerator`:
 
 ```kotlin
 val factory = eventManager.eventGenerator.createFactory<MyFactory>()
 ```
 
-And then finally:
+And finally invoke the factory function:
 
 ```kotlin
 val buyEvent = factory.createBuyEvent(...);
@@ -39,14 +41,16 @@ val buyEvent = factory.createBuyEvent(...);
 
 ### Hand-written
 
-Generate implementation and create instance of an event is not hard, but requires a trick (in instance creation). The *Factory generator* uses concrete generated classes and invokes the constructor of them directly, without reflection, without method handle (unless annotated with `@LazyGeneration`). To do that without *Factory*, we need to use reflection to determine order of arguments and invoke constructor. Happily, EventSys has an utility function to do the hard-work for you:
+Also you could create event class using *EventGenerator*, but this process is a bit tricky because the *Factory generator* request the event generation and invokes the constructor of the class directly, without reflection or method handle (unless factory function is annotated with `@LazyGeneration`). To do that without the *Factory interface* we need to use reflection to determine the order of arguments and invoke constructor. Happily, EventSys has an utility function to do the hard work for you.
+
+The first step is to request event class generation:
 
 ```kotlin
 val manager = ...
 val eventClass = manager.eventGenerator.createEventClass<BuyEvent>()
 ```
 
-This is the first process: *generate the event class*. This function returns `Class<out BuyEvent>`, in other words, generated implementation class. Now we will use the utility function of `EventFactoryHelper` (or `EventFactoryHelperKt` from Java context):
+Now you should invoke the `create` function and pass the `eventClass` with a map of `argument name` to `argument value`:
 
 ```kotlin
 val event = create(eventClass, mapOf(
@@ -55,9 +59,9 @@ val event = create(eventClass, mapOf(
 ))
 ```
 
-## Static implementation
+## Concrete implementation of event
 
-You can also use static implementation of events, these implementations should be registered with `EventGenerator.registerEventImplementation`, example of static implementation of event:
+There is another way to implement events, using the concrete implementation (or handwritten implementation). But you should register the event implementation using the *event generator*:
 
 ```kotlin
 fun staticEventsWiki() {
@@ -80,8 +84,8 @@ data class BuyEventImpl(override val product: Product, override val amount: Int)
 }
 ```
 
-If you're wondering why there is a `getProperties` function, see [Event Properties](https://github.com/ProjectSandstone/EventSys/wiki/Properties).
+If you're wondering why there is a `getProperties` function, see [Event Properties](https://github.com/koresframework/EventSys/wiki/Properties).
 
-This is (currently) the right way to do that, but this does not means that every `BuyEvent` instance will be an instance of `BuyEventImpl`. EventSys may generate implementation if `extensions` or `additionalProperties` are provided during event request and there is no class registered for the combination. You can register concrete implementation with extensions and additional properties, and EventSys will use them, but there is no way to register one concrete class that matches all `EventSpecification`s. To understand why this is not possible, you need to read both [Event Properties](https://github.com/ProjectSandstone/EventSys/wiki/Properties) and [Event Extensions](https://github.com/ProjectSandstone/EventSys/wiki/Extensions).
+This is (currently) the right way to do that, but this does not means that every `BuyEvent` instance will be an instance of `BuyEventImpl`, EventSys will generate implementations dynamically in cases where *event instance* is requested with `extensions` and/or `additionalProperties`. But you could register concrete implementation with *extensions* and/or *additional properties*, and EventSys will use that implementation, but there is no way to register one concrete class that matches all `EventSpecification`s. To understand why this is not possible, you need to read both [Event Properties](https://github.com/koresframework/EventSys/wiki/Properties) and [Event Extensions](https://github.com/koresframework/EventSys/wiki/Extensions).
 
-You can still use *Event Factories* to create instances of these events, but make sure to create factory after the registration of concrete event implementation, if you create factory before registration, the factory will use generated classes rather than registered (because the factory uses static classes, unless you annotated factory function with [`@LazyGeneration`](https://github.com/ProjectSandstone/EventSys/wiki/LazyGeneration)).
+You can still use *Event Factories* to create instances of concrete implemented events, but make sure to register them before creating the factory, if you create factory before registration, the factory will use generated classes rather than registered (because the factory request event generation to use concrete generated classes, unless you annotated factory function with [`@LazyGeneration`](https://github.com/koresframework/EventSys/wiki/LazyGeneration)).

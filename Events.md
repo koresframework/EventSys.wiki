@@ -7,7 +7,7 @@ interface BuyEvent : Event {
 }
 ```
 
-This is very recommended to use interfaces to create events instead of concrete classes because of EventSys features like [Properties](https://github.com/koresframework/EventSys/wiki/Properties) and [Extensions](https://github.com/koresframework/EventSys/wiki/Extensions).
+This is very recommended to use interfaces to create events instead of concrete classes because of *EventSys* features like [Properties](https://github.com/koresframework/EventSys/wiki/Properties) and [Extensions](https://github.com/koresframework/EventSys/wiki/Extensions).
 
 # Implementation generation
 
@@ -41,7 +41,7 @@ val buyEvent = factory.createBuyEvent(...);
 
 ### Hand-written
 
-Also you could create event class using *EventGenerator*, but this process is a bit tricky because the *Factory generator* request the event generation and invokes the constructor of the class directly, without reflection or method handle (unless factory function is annotated with `@LazyGeneration`). To do that without the *Factory interface* we need to use reflection to determine the order of arguments and invoke constructor. Happily, EventSys has an utility function to do the hard work for you.
+Also you could create event class using *EventGenerator*, but this process is a bit tricky because that the *Factory generator* requests the event generation and invokes the constructor of the class directly, without reflection or method handle (unless factory function is annotated with `@LazyGeneration`). To do that without the *Factory interface* we need to use reflection to determine the order of arguments and invoke constructor. Happily, EventSys has an utility function to do the hard work for you.
 
 The first step is to request event class generation:
 
